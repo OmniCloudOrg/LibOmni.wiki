@@ -1,0 +1,18 @@
+# mod (src/types/db)
+
+Path: `src/types/db/mod.rs`
+
+## Table of Contents
+
+* [mod v1](#mod-v1)
+
+## Public Items
+
+### mod v1
+
+#### Definition
+
+```rust
+pub mod v1;
+```
+

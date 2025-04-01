@@ -5,6 +5,7 @@ Path: `src/types/mod.rs`
 ## Table of Contents
 
 * [mod volume](#mod-volume)
+* [mod db](#mod-db)
 
 ## Public Items
 
@@ -21,4 +22,12 @@ pub mod volume;
 ##### LibOmni Types
 
 This module contains the types used thoughout the OmniCloud platform.
+
+### mod db
+
+#### Definition
+
+```rust
+pub mod db;
+```
 
