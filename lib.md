@@ -4,36 +4,15 @@ Path: `src/lib.rs`
 
 ## Table of Contents
 
-* [mod cpi](#mod-cpi)
-* [mod parser](#mod-parser)
-* [mod prelude](#mod-prelude)
+* [mod types](#mod-types)
 
 ## Public Items
 
-### mod cpi
+### mod types
 
 #### Definition
 
 ```rust
-pub mod cpi;
-```
-
-### mod parser
-
-#### Definition
-
-```rust
-pub mod parser;
-```
-
-### mod prelude
-
-#### Definition
-
-```rust
-pub mod prelude {
-
-    use crate::cpi::container::CpiCommandType as ContainerCommand;
-    use crate::cpi::vm::CpiCommandType as VMCommandType;
+pub mod types;
 ```
 
