@@ -5,6 +5,7 @@ Path: `src/types/db/mod.rs`
 ## Table of Contents
 
 * [mod v1](#mod-v1)
+* [mod auth](#mod-auth)
 
 ## Public Items
 
@@ -14,5 +15,13 @@ Path: `src/types/db/mod.rs`
 
 ```rust
 pub mod v1;
+```
+
+### mod auth
+
+#### Definition
+
+```rust
+pub mod auth;
 ```
 
