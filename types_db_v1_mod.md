@@ -4,205 +4,195 @@ Path: `src/types/db/v1/mod.rs`
 
 ## Table of Contents
 
-* [struct User](#struct-User)
-* [struct App](#struct-App)
-* [struct Org](#struct-Org)
-* [struct Region](#struct-Region)
-* [struct Role](#struct-Role)
-* [struct Permission](#struct-Permission)
-* [struct Build](#struct-Build)
-* [struct Deployment](#struct-Deployment)
-* [struct Instance](#struct-Instance)
-* [struct AuditLog](#struct-AuditLog)
+* [mod app](#mod-app)
+* [mod alert](#mod-alert)
+* [mod audit_log](#mod-audit_log)
+* [mod build](#mod-build)
+* [mod deployment](#mod-deployment)
+* [mod instance](#mod-instance)
+* [mod metadata](#mod-metadata)
+* [mod org](#mod-org)
+* [mod permission](#mod-permission)
+* [mod region](#mod-region)
+* [mod user](#mod-user)
+* [mod worker](#mod-worker)
+* [mod backup](#mod-backup)
+* [mod metrics](#mod-metrics)
+* [mod provider](#mod-provider)
+* [mod storage](#mod-storage)
+* [mod notification](#mod-notification)
+* [mod cost](#mod-cost)
+* [mod util_tables](#mod-util_tables)
+* [mod role](#mod-role)
+* [mod platform](#mod-platform)
 
 ## Public Items
 
-### struct User
+### mod app
 
 #### Definition
 
 ```rust
-pub struct User {
-    pub id: i64,
-    pub name: String,
-    pub salt: String,
-    pub email: String,
-    pub active: bool,
-    pub password: String,
-    pub created_at: DateTime<Utc>,
-    pub updated_at: DateTime<Utc>,
-    pub last_login_at: Option<DateTime<Utc>>,
-}
+pub mod app;
 ```
 
-### struct App
+### mod alert
 
 #### Definition
 
 ```rust
-pub struct App {
-    pub id: i64,
-    pub name: String,
-    pub org_id: i64,
-    pub git_repo: Option<String>,
-    pub region_id: Option<i64>,
-    pub created_at: DateTime<Utc>,
-    pub updated_at: DateTime<Utc>,
-    pub git_branch: Option<String>,
-    pub maintenance_mode: bool,
-    pub container_image_url: Option<String>,
-}
+pub mod alert;
 ```
 
-### struct Org
+### mod audit_log
 
 #### Definition
 
 ```rust
-pub struct Org {
-    pub id: i64,
-    pub name: String,
-    pub created_at: DateTime<Utc>,
-    pub updated_at: DateTime<Utc>,
-}
+pub mod audit_log;
 ```
 
-### struct Region
+### mod build
 
 #### Definition
 
 ```rust
-pub struct Region {
-    pub id: i64,
-    pub name: String,
-    pub provider: String, // enum in DB: 'kubernetes' or 'custom'
-    pub status: String,   // enum in DB: 'active', 'maintenance', 'offline'
-    pub created_at: DateTime<Utc>,
-}
+pub mod build;
 ```
 
-### struct Role
+### mod deployment
 
 #### Definition
 
 ```rust
-pub struct Role {
-    pub id: i64,
-    pub name: String,
-    pub created_at: DateTime<Utc>,
-    pub description: Option<String>,
-}
+pub mod deployment;
 ```
 
-### struct Permission
+### mod instance
 
 #### Definition
 
 ```rust
-pub struct Permission {
-    pub id: i64,
-    pub name: String,
-    pub created_at: DateTime<Utc>,
-    pub description: Option<String>,
-    pub resource_type: Option<String>,
-}
+pub mod instance;
 ```
 
-### struct Build
+### mod metadata
 
 #### Definition
 
 ```rust
-pub struct Build {
-    pub id: i64,
-    pub app_id: i64,
-    pub source_version: Option<String>,
-    pub commit_sha: Option<String>,
-    pub commit_message: Option<String>,
-    pub author: Option<String>,
-    pub status: String, // enum: 'pending', 'building', 'succeeded', 'failed', 'canceled'
-    pub build_pack_used: Option<String>,
-    pub build_pack_url: Option<String>,
-    pub build_pack_version: Option<String>,
-    pub build_image: Option<String>,
-    pub build_arguments: Option<serde_json::Value>,
-    pub build_environment: Option<serde_json::Value>,
-    pub build_cache_key: Option<String>,
-    pub log_url: Option<String>,
-    pub artifact_url: Option<String>,
-    pub artifact_checksum: Option<String>,
-    pub artifact_size: Option<i64>,
-    pub error_message: Option<String>,
-    pub started_at: Option<DateTime<Utc>>,
-    pub completed_at: Option<DateTime<Utc>>,
-    pub build_duration: Option<i32>, // in seconds
-    pub created_at: DateTime<Utc>,
-}
+pub mod metadata;
 ```
 
-### struct Deployment
+### mod org
 
 #### Definition
 
 ```rust
-pub struct Deployment {
-    pub id: i64,
-    pub status: String, // enum: 'pending', 'in_progress', 'deployed', 'failed'
-    pub app_id: i64,
-    pub build_id: i64,
-    pub created_at: DateTime<Utc>,
-    pub started_at: Option<DateTime<Utc>>,
-    pub completed_at: Option<DateTime<Utc>>,
-}
+pub mod org;
 ```
 
-### struct Instance
+### mod permission
 
 #### Definition
 
 ```rust
-pub struct Instance {
-    pub id: i64,
-    pub app_id: i64,
-    pub instance_type: String,
-    pub guid: String,
-    pub status: String, // enum: 'running', 'starting', 'stopping', 'stopped', 'crashed', 'terminated', 'unknown'
-    pub container_id: Option<String>,
-    pub container_ip: Option<String>,
-    pub allocation_id: Option<i64>,
-    pub node_id: Option<i64>,
-    pub instance_index: i32,
-    pub last_health_check: Option<DateTime<Utc>>,
-    pub health_status: String, // enum: 'healthy', 'unhealthy', 'unknown'
-    pub cpu_usage: Option<f64>,
-    pub memory_usage: Option<f64>,
-    pub disk_usage: Option<f64>,
-    pub uptime: Option<i32>,
-    pub restart_count: Option<i32>,
-    pub last_restart_reason: Option<String>,
-    pub start_time: Option<DateTime<Utc>>,
-    pub stop_time: Option<DateTime<Utc>>,
-    pub exit_code: Option<i32>,
-    pub exit_reason: Option<String>,
-    pub scheduler_metadata: Option<serde_json::Value>,
-    pub created_at: DateTime<Utc>,
-    pub updated_at: DateTime<Utc>,
-}
+pub mod permission;
 ```
 
-### struct AuditLog
+### mod region
 
 #### Definition
 
 ```rust
-pub struct AuditLog {
-    pub id: i64,
-    pub org_id: Option<i64>,
-    pub action: String,
-    pub user_id: Option<i64>,
-    pub created_at: DateTime<Utc>,
-    pub resource_id: Option<String>,
-    pub resource_type: String,
-}
+pub mod region;
+```
+
+### mod user
+
+#### Definition
+
+```rust
+pub mod user;
+```
+
+### mod worker
+
+#### Definition
+
+```rust
+pub mod worker;
+```
+
+### mod backup
+
+#### Definition
+
+```rust
+pub mod backup;
+```
+
+### mod metrics
+
+#### Definition
+
+```rust
+pub mod metrics;
+```
+
+### mod provider
+
+#### Definition
+
+```rust
+pub mod provider;
+```
+
+### mod storage
+
+#### Definition
+
+```rust
+pub mod storage;
+```
+
+### mod notification
+
+#### Definition
+
+```rust
+pub mod notification;
+```
+
+### mod cost
+
+#### Definition
+
+```rust
+pub mod cost;
+```
+
+### mod util_tables
+
+#### Definition
+
+```rust
+pub mod util_tables;
+```
+
+### mod role
+
+#### Definition
+
+```rust
+pub mod role;
+```
+
+### mod platform
+
+#### Definition
+
+```rust
+pub mod platform;
 ```
 
