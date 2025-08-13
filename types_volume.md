@@ -46,10 +46,10 @@ Path: `src/types/volume.rs`
 
 ```rust
 pub struct VolumeMetadata {
-    creation_time: chrono::DateTime<chrono::Utc>,
-    last_modified: chrono::DateTime<chrono::Utc>,
-    status: VolumeStatus,
-    labels: HashMap<String, String>, // For organization/selection
+    pub creation_time: chrono::DateTime<chrono::Utc>,
+    pub last_modified: chrono::DateTime<chrono::Utc>,
+    pub status: VolumeStatus,
+    pub labels: HashMap<String, String>, // For organization/selection
 }
 ```
 
@@ -63,11 +63,11 @@ Volume metadata for tracking volume details
 
 ```rust
 pub struct QoSConfig {
-    iops_limit: Option<u32>,
-    throughput_limit: Option<u64>, // bytes per second
-    iops_guarantee: Option<u32>,
-    throughput_guarantee: Option<u64>,
-    burstable: Option<BurstConfig>,
+    pub iops_limit: Option<u32>,
+    pub throughput_limit: Option<u64>, // bytes per second
+    pub iops_guarantee: Option<u32>,
+    pub throughput_guarantee: Option<u64>,
+    pub burstable: Option<BurstConfig>,
 }
 ```
 
@@ -81,9 +81,9 @@ QoS configuration for controlling volume performance
 
 ```rust
 pub struct BurstConfig {
-    duration: chrono::Duration,
-    iops_multiplier: f32,
-    throughput_multiplier: f32,
+    pub duration: chrono::Duration,
+    pub iops_multiplier: f32,
+    pub throughput_multiplier: f32,
 }
 ```
 
@@ -97,10 +97,10 @@ Configuration for burstable QoS performance
 
 ```rust
 pub struct SecurityConfig {
-    encryption_enabled: bool,
-    encryption_algorithm: Option<String>,
-    key_management: Option<KeyManagementType>,
-    access_policies: Vec<AccessPolicy>,
+    pub encryption_enabled: bool,
+    pub encryption_algorithm: Option<String>,
+    pub key_management: Option<KeyManagementType>,
+    pub access_policies: Vec<AccessPolicy>,
 }
 ```
 
@@ -131,9 +131,9 @@ Key management types for volume encryption
 
 ```rust
 pub struct AccessPolicy {
-    allowed_users: Vec<String>,
-    allowed_groups: Vec<String>,
-    allowed_operations: Vec<VolumeOperation>,
+    pub allowed_users: Vec<String>,
+    pub allowed_groups: Vec<String>,
+    pub allowed_operations: Vec<VolumeOperation>,
 }
 ```
 
@@ -166,10 +166,10 @@ Possible operations that can be performed on a volume
 
 ```rust
 pub struct BackupPolicy {
-    schedule: String, // cron format
-    retention: RetentionPolicy,
-    consistency_type: ConsistencyType,
-    target_location: String,
+    pub schedule: String, // cron format
+    pub retention: RetentionPolicy,
+    pub consistency_type: ConsistencyType,
+    pub target_location: String,
 }
 ```
 
@@ -199,10 +199,10 @@ Types of consistency for backup operations
 
 ```rust
 pub struct RetentionPolicy {
-    daily: u32,
-    weekly: u32,
-    monthly: u32,
-    yearly: u32,
+    pub daily: u32,
+    pub weekly: u32,
+    pub monthly: u32,
+    pub yearly: u32,
 }
 ```
 
@@ -284,12 +284,12 @@ Each volume type has its own characteristics and limitations, and it is importan
 
 ```rust
 pub struct EphemeralVolume {
-    id: Uuid,                // Unique identifier for the volume
-    size: u64,               // Size in bytes
-    name: String,            // Name of the volume
-    metadata: VolumeMetadata, // Metadata for tracking volume status and details
-    qos: Option<QoSConfig>,  // QoS settings for performance
-    security: Option<SecurityConfig>, // Security settings
+    pub id: Uuid,                // Unique identifier for the volume
+    pub size: u64,               // Size in bytes
+    pub name: String,            // Name of the volume
+    pub metadata: VolumeMetadata, // Metadata for tracking volume status and details
+    pub qos: Option<QoSConfig>,  // QoS settings for performance
+    pub security: Option<SecurityConfig>, // Security settings
 }
 ```
 
@@ -299,16 +299,16 @@ pub struct EphemeralVolume {
 
 ```rust
 pub struct SharedVolume {
-    id: Uuid,                // Unique identifier for the volume
-    size: u64,               // Size in bytes
-    name: String,            // Name of the volume
-    status: String,          // Status of the volume (e.g., "available", "in-use")
-    nodes: Vec<String>,      // List of nodes sharing this volume
-    access_mode: AccessMode, // Access mode (RWO, ROX, RWX)
-    metadata: VolumeMetadata, // Metadata for tracking volume status and details
-    qos: Option<QoSConfig>,  // QoS settings for performance
-    security: Option<SecurityConfig>, // Security settings
-    backup_policy: Option<BackupPolicy>, // Backup settings
+    pub id: Uuid,                // Unique identifier for the volume
+    pub size: u64,               // Size in bytes
+    pub name: String,            // Name of the volume
+    pub status: String,          // Status of the volume (e.g., "available", "in-use")
+    pub nodes: Vec<String>,      // List of nodes sharing this volume
+    pub access_mode: AccessMode, // Access mode (RWO, ROX, RWX)
+    pub metadata: VolumeMetadata, // Metadata for tracking volume status and details
+    pub qos: Option<QoSConfig>,  // QoS settings for performance
+    pub security: Option<SecurityConfig>, // Security settings
+    pub backup_policy: Option<BackupPolicy>, // Backup settings
 }
 ```
 
@@ -406,12 +406,12 @@ Enum to represent access modes for shared volumes.  This enum defines the differ
 
 ```rust
 pub struct VolumeSnapshot {
-    id: Uuid,
-    source_volume_id: Uuid,
-    name: String,
-    creation_time: chrono::DateTime<chrono::Utc>,
-    size: u64,
-    consistency_type: ConsistencyType,
+    pub id: Uuid,
+    pub source_volume_id: Uuid,
+    pub name: String,
+    pub creation_time: chrono::DateTime<chrono::Utc>,
+    pub size: u64,
+    pub consistency_type: ConsistencyType,
 }
 ```
 
@@ -447,14 +447,14 @@ Error type for volume operations
 
 ```rust
 pub struct VolumeConfig {
-    name: String,
-    size: u64,
-    volume_type: String,
-    access_mode: Option<AccessMode>,
-    qos: Option<QoSConfig>,
-    security: Option<SecurityConfig>,
-    backup_policy: Option<BackupPolicy>,
-    labels: HashMap<String, String>,
+    pub name: String,
+    pub size: u64,
+    pub volume_type: String,
+    pub access_mode: Option<AccessMode>,
+    pub qos: Option<QoSConfig>,
+    pub security: Option<SecurityConfig>,
+    pub backup_policy: Option<BackupPolicy>,
+    pub labels: HashMap<String, String>,
 }
 ```
 
@@ -469,13 +469,7 @@ Configuration for creating a new volume
 ```rust
     pub fn create(config: VolumeConfig) -> Result<Self, VolumeError> {
         // Implementation would go here
-        unimplemented!("Volume creation not yet implemented")
-    }
-
-    /// Deletes this volume
-    pub fn delete(&self) -> Result<(), VolumeError> {
-    // ... function body
-}
+        let _ = config;
 ```
 
 #### Documentation
@@ -509,13 +503,7 @@ Deletes this volume
 ```rust
     pub fn attach(&mut self, node_id: &str) -> Result<(), VolumeError> {
         // Implementation would go here
-        unimplemented!("Volume attachment not yet implemented")
-    }
-
-    /// Detaches this volume from its current node
-    pub fn detach(&mut self) -> Result<(), VolumeError> {
-    // ... function body
-}
+        let _ = node_id;
 ```
 
 #### Documentation
@@ -549,13 +537,7 @@ Detaches this volume from its current node
 ```rust
     pub fn expand(&mut self, new_size: u64) -> Result<(), VolumeError> {
         // Implementation would go here
-        unimplemented!("Volume expansion not yet implemented")
-    }
-
-    /// Creates a snapshot of this volume
-    pub fn snapshot(&self, name: &str) -> Result<VolumeSnapshot, VolumeError> {
-    // ... function body
-}
+        let _ = new_size;
 ```
 
 #### Documentation
@@ -569,13 +551,7 @@ Expands this volume to a new size
 ```rust
     pub fn snapshot(&self, name: &str) -> Result<VolumeSnapshot, VolumeError> {
         // Implementation would go here
-        unimplemented!("Volume snapshot not yet implemented")
-    }
-
-    /// Restores this volume from a snapshot
-    pub fn restore_from_snapshot(&mut self, snapshot: &VolumeSnapshot) -> Result<(), VolumeError> {
-    // ... function body
-}
+        let _ = name;
 ```
 
 #### Documentation
@@ -589,13 +565,7 @@ Creates a snapshot of this volume
 ```rust
     pub fn restore_from_snapshot(&mut self, snapshot: &VolumeSnapshot) -> Result<(), VolumeError> {
         // Implementation would go here
-        unimplemented!("Volume restore not yet implemented")
-    }
-
-    /// Creates a clone of this volume
-    pub fn clone(&self, name: &str) -> Result<Self, VolumeError> {
-    // ... function body
-}
+        let _ = snapshot;
 ```
 
 #### Documentation
@@ -609,13 +579,7 @@ Restores this volume from a snapshot
 ```rust
     pub fn clone(&self, name: &str) -> Result<Self, VolumeError> {
         // Implementation would go here
-        unimplemented!("Volume cloning not yet implemented")
-    }
-
-    /// Transforms this volume to a different type
-    pub fn transform(&self, to_type: String) -> Result<Self, VolumeError> {
-    // ... function body
-}
+        let _ = name;
 ```
 
 #### Documentation
@@ -629,13 +593,7 @@ Creates a clone of this volume
 ```rust
     pub fn transform(&self, to_type: String) -> Result<Self, VolumeError> {
         // Implementation would go here
-        unimplemented!("Volume transformation not yet implemented")
-    }
-
-    /// Checks the integrity of this volume
-    pub fn check_integrity(&self) -> Result<bool, VolumeError> {
-    // ... function body
-}
+        let _ = to_type;
 ```
 
 #### Documentation
@@ -689,13 +647,7 @@ Repairs this volume if possible
 ```rust
     pub fn update_qos(&mut self, qos: QoSConfig) -> Result<(), VolumeError> {
         // Implementation would go here
-        unimplemented!("QoS update not yet implemented")
-    }
-
-    /// Updates the security configuration for this volume
-    pub fn update_security(&mut self, security: SecurityConfig) -> Result<(), VolumeError> {
-    // ... function body
-}
+        let _ = qos;
 ```
 
 #### Documentation
@@ -709,13 +661,7 @@ Updates the QoS configuration for this volume
 ```rust
     pub fn update_security(&mut self, security: SecurityConfig) -> Result<(), VolumeError> {
         // Implementation would go here
-        unimplemented!("Security update not yet implemented")
-    }
-
-    /// Updates the backup policy for this volume
-    pub fn update_backup_policy(&mut self, policy: BackupPolicy) -> Result<(), VolumeError> {
-    // ... function body
-}
+        let _ = security;
 ```
 
 #### Documentation
@@ -729,10 +675,7 @@ Updates the security configuration for this volume
 ```rust
     pub fn update_backup_policy(&mut self, policy: BackupPolicy) -> Result<(), VolumeError> {
         // Implementation would go here
-        unimplemented!("Backup policy update not yet implemented")
-    }
-    // ... function body
-}
+        let _ = policy;
 ```
 
 #### Documentation

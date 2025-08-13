@@ -5,6 +5,8 @@ Path: `src/types/db/v1/worker.rs`
 ## Table of Contents
 
 * [enum WorkerStatus](#enum-WorkerStatus)
+* [fn default_status](#fn-default_status)
+* [fn default_ssh_port](#fn-default_ssh_port)
 * [struct Worker](#struct-Worker)
 
 ## Public Items
@@ -22,6 +24,68 @@ pub enum WorkerStatus {
     Unreachable,
     Degraded,
     Decommissioning,
+}
+```
+
+### fn default_status
+
+#### Definition
+
+```rust
+pub fn default_status() -> WorkerStatus {
+    WorkerStatus::Active
+}
+
+// Function to provide default SSH port
+pub fn default_ssh_port() -> i32 {
+    22
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, sqlx::FromRow)]
+pub struct Worker {
+    pub id: Option<i64>,
+    pub region_id: i64,
+    pub name: String,
+    pub provider_id: Option<String>,
+    pub instance_type: Option<String>,
+    pub status: String,
+    pub cpu_total: f64,
+    pub cpu_available: f64,
+    #[serde(default)]
+    pub cpu_reserved: f64,
+    // ... function definition continues
+    // ... function body
+}
+```
+
+### fn default_ssh_port
+
+#### Definition
+
+```rust
+pub fn default_ssh_port() -> i32 {
+    22
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, sqlx::FromRow)]
+pub struct Worker {
+    pub id: Option<i64>,
+    pub region_id: i64,
+    pub name: String,
+    pub provider_id: Option<String>,
+    pub instance_type: Option<String>,
+    pub status: String,
+    pub cpu_total: f64,
+    pub cpu_available: f64,
+    #[serde(default)]
+    pub cpu_reserved: f64,
+    pub memory_total: f64,     // in MB
+    pub memory_available: f64, // in MB
+    #[serde(default)]
+    pub memory_reserved: f64,  // in MB
+    pub disk_total: f64,       // in MB
+    // ... function definition continues
+    // ... function body
 }
 ```
 
